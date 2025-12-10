@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SelfHealth AI - Smart Symptom Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo">🏥</span>
+                <h1 class="brand-name">SelfHealth AI</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#results">Results</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Your Health, Understood</h2>
+                <p class="hero-subtitle">Get instant AI-powered symptom analysis and health guidance</p>
+                
+                <div class="symptom-input-box">
+                    <input type="text" id="symptomInput" class="symptom-input" 
+                           placeholder="Describe your symptoms... (e.g., headache, fever, cough)">
+                    <button class="btn-primary" onclick="analyzeSymptoms()">Check My Symptoms</button>
+                </div>
+
+                <div class="severity-selector">
+                    <label>Symptom Severity Level:</label>
+                    <div class="severity-buttons">
+                        <button class="severity-btn" data-severity="low" onclick="setSeverity('low')">
+                            <span class="severity-dot low"></span>Low
+                        </button>
+                        <button class="severity-btn" data-severity="medium" onclick="setSeverity('medium')">
+                            <span class="severity-dot medium"></span>Medium
+                        </button>
+                        <button class="severity-btn" data-severity="high" onclick="setSeverity('high')">
+                            <span class="severity-dot high"></span>High
+                        </button>
+                    </div>
+                    <p class="severity-hint">Selected: <span id="selectedSeverity">Not selected</span></p>
+                </div>
+                
+                <p class="disclaimer">Always consult a healthcare professional for medical advice</p>
+            </div>
+            
+            <div class="hero-illustration">
+                <div class="illustration-placeholder">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="60" r="30" fill="#E3F2FD"/>
+                        <path d="M 70 90 Q 100 110 130 90" stroke="#2196F3" stroke-width="3" fill="none"/>
+                        <path d="M 75 75 L 85 85 M 125 75 L 115 85" stroke="#2196F3" stroke-width="2"/>
+                        <rect x="60" y="120" width="80" height="50" rx="10" fill="#C8E6C9"/>
+                        <circle cx="85" cy="135" r="5" fill="#4CAF50"/>
+                        <circle cx="115" cy="135" r="5" fill="#4CAF50"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose SelfHealth AI?</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Symptom Analysis</h3>
+                    <p>Advanced machine learning analyzes your symptoms with medical accuracy</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Condition Prediction</h3>
+                    <p>Identifies possible health conditions with probability indicators</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚠️</div>
+                    <h3>Triage Severity Levels</h3>
+                    <p>Color-coded severity assessment (Green, Yellow, Red) for quick understanding</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💊</div>
+                    <h3>Smart Recommendations</h3>
+                    <p>Personalized health recommendations and next steps guidance</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy Protected</h3>
+                    <p>Your health data is encrypted and never shared with third parties</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Instant Results</h3>
+                    <p>Get analysis results in seconds, 24/7 availability</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Demo Section -->
+    <section id="results" class="results-demo">
+        <div class="container">
+            <h2 class="section-title">How Results Look</h2>
+            
+            <div class="results-container">
+                <div class="result-card" id="resultCard" style="display: none;">
+                    <div class="result-header">
+                        <h3>Analysis Results for: <span id="resultSymptom"></span></h3>
+                        <div class="severity-badge" id="severityBadge"></div>
+                    </div>
+                    
+                    <div class="conditions-list">
+                        <h4>Possible Conditions:</h4>
+                        <div id="conditionsList"></div>
+                    </div>
+                    
+                    <div class="recommendations-box">
+                        <h4>Recommendations:</h4>
+                        <ul id="recommendationsList"></ul>
+                    </div>
+                    
+                    <button class="btn-secondary" onclick="clearResults()">New Analysis</button>
+                </div>
+                
+                <div class="demo-placeholder" id="demoPlaceholder">
+                    <p>Enter symptoms above to see analysis results here</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SelfHealth AI</h4>
+                    <p>Your trusted health companion powered by AI</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#results">Results</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SelfHealth AI. Not a substitute for professional medical advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
